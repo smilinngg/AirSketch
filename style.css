@@ -1,0 +1,231 @@
+:root{
+    --accent1:#00f0ff;
+    --accent2:#7b2ff7;
+    --glass: rgba(255,255,255,0.06);
+}
+
+html,body{
+    height:100%;
+    margin:0;
+    font-family:Inter,system-ui,Arial;
+    background:linear-gradient(135deg,#020617,#08132a 40%,#0b2a3a);
+    overflow:hidden;
+}
+
+.heading-1{
+    font-size: 60px;
+    font-weight: bolder;
+    color: #00f0ff;
+    padding-left: 5px;
+    margin-left: 20px;
+    margin-top: 5px;
+    align-items: center;
+    justify-content: center;
+}
+
+.sub-heading{
+    color: #00f0ff;
+    padding-left: 10px;
+    padding-bottom: 2px;
+    margin-left: 20px;
+}
+
+/* Tutorial Overlay */
+#tutorial, #tutorialOverlay {
+  position: fixed; 
+  top: 0; left: 0; right: 0; bottom: 0; 
+  background: rgba(0,0,0,0.85); 
+  color: #0ff; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+  text-align: center; 
+  padding: 2rem; 
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+#tutorial .tutorial-content {
+  background: #111;
+  padding: 2rem 3rem;
+  border-radius: 12px;
+  max-width: 450px;
+  box-shadow: 0 0 25px var(--accent1);
+}
+
+#tutorial ul {
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  list-style-type: disc;
+  padding-left: 1.2rem;
+  font-size: 1.1rem;
+  color: #00f0ff;
+}
+
+#tutorial li {
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+#closeTutorialBtn {
+  background: linear-gradient(45deg, #00ffe7, #0077ff);
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1.2rem;
+  color: black;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00ffe7;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+#closeTutorialBtn:hover {
+  box-shadow: 0 0 30px #00ffea;
+  transform: scale(1.05);
+}
+
+#app{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    display:block;
+}
+
+/* particle backdrop canvas */
+canvas.particles {
+    position:absolute; 
+    inset:0; 
+    z-index:0; 
+    pointer-events:none;
+    opacity:0.18; 
+    mix-blend-mode:screen;
+}
+
+/* video & canvases: stacked layers */
+video#cam {
+    position:absolute;
+    inset:0; 
+    width:100%;
+    height:100%; 
+    object-fit:cover;
+    transform:scaleX(1); /* mirror */
+    border:4px solid rgba(255,255,255,0.10);
+    border-radius:6px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    z-index:1;
+}
+
+/* landmark overlay (shows hand connectors & points) */
+canvas#landmarks {
+    position:absolute; 
+    inset:0; width:100%; 
+    height:100%;
+    transform:scaleX(1); 
+    z-index:2; 
+    pointer-events:none;
+}
+
+/* drawing canvas (persistent strokes) */
+canvas#draw {
+    position:absolute; 
+    inset:0; 
+    width:100%; 
+    height:100%;
+    transform:scaleX(-1); 
+    z-index:3; 
+    pointer-events:none;
+}
+
+/* status */
+#status {
+    position:fixed; 
+    left:18px; 
+    top:130px; 
+    z-index:1200;
+    padding:8px 12px; 
+    border-radius:10px; 
+    background:black;
+    color:#74dcf1; 
+    font-size:13px; 
+    box-shadow:0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* toolbar: glassmorphism centered bottom */
+.toolbar {
+    position:fixed; 
+    left:50%; 
+    transform:translateX(-50%); 
+    bottom:26px; 
+    z-index:1200;
+    display:flex; 
+    gap:12px; 
+    padding:10px 14px; 
+    border-radius:14px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.12));
+    backdrop-filter: blur(10px) saturate(140%);
+    box-shadow: 0 8px 30px rgba(2,6,23,0.6), 0 0 18px rgba(123,47,247,0.06);
+    align-items:center;
+}
+
+.btn {
+    display:inline-flex; 
+    gap:8px; 
+    align-items:center; 
+    justify-content:center;
+    padding:10px 14px; 
+    border-radius:10px; 
+    border:none; 
+    cursor:pointer;
+    color:white; 
+    font-weight:700; 
+    font-size:14px;
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    box-shadow:0 8px 30px rgba(121, 37, 255, 0.12);
+    transition:transform .14s ease, box-shadow .14s ease;
+}
+
+.btn.ghost {
+    background: rgba(255,255,255,0.06); 
+    color:rgb(110, 232, 237); 
+    box-shadow:none; 
+    border:1px solid rgba(255,255,255,0.03);
+}
+
+.btn:hover { 
+    transform:translateY(-4px) scale(1.03); 
+    box-shadow:0 14px 40px rgba(123,47,247,0.22); 
+}
+.btn:active { 
+    transform:translateY(0) scale(.99); 
+}
+
+/* color picker */
+.picker {
+    position:fixed; 
+    left:18px;
+    bottom:22px; 
+    z-index:1200;
+    padding:10px; 
+    border-radius:12px; 
+    background:var(--glass); 
+    backdrop-filter:blur(8px);
+    box-shadow:0 8px 30px rgba(2,6,23,0.4);
+}
+
+input[type=color] {
+    width:48px; 
+    height:48px; 
+    border-radius:50%; 
+    border:none; 
+    padding:0; 
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* small mobile tweaks */
+@media (max-width:640px){
+    .toolbar{gap:8px;padding:8px}
+    .btn{padding:8px 10px;font-size:13px}
+    input[type=color]{width:40px;height:40px}
+}

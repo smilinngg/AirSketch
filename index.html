@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="style.css">
+<title>AirSketch</title>
+
+<!-- MediaPipe libs -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.min.js"></script>
+
+</head>
+<body>
+  <div class="heading-1">AirSketch</div>
+  <div class="sub-heading">Drawing in the air with your hands.</div>
+
+  <div id="app">
+    <!-- Tutorial overlay shown on first load -->
+    <div id="tutorialOverlay">
+      <p>
+        👆 Show your <b>index finger</b> to draw.<br>
+        🤏 Pinch with thumb & index to change brush size.<br>
+        ✋ Make a fist to clear canvas.<br>
+        ⏸️ Show two fingers to pause drawing.<br>
+        🖱️ Use Undo, Redo & Save buttons below.<br><br>
+        Try it out now!
+      </p>
+      <button id="closeTutorialBtn">Got it!</button>
+    </div>
+
+    <!-- Particle background -->
+    <canvas class="particles" id="particles"></canvas>
+
+    <!-- Camera video -->
+    <video id="cam" autoplay playsinline></video>
+
+    <!-- Overlay canvases -->
+    <canvas id="landmarks"></canvas>
+    <canvas id="draw"></canvas>
+
+    <!-- Status text -->
+    <div id="status">Initializing camera...</div>
+
+    <!-- Toolbar with Undo, Redo, Save -->
+    <div class="toolbar" role="toolbar" aria-label="controls">
+      <button id="undo" class="btn ghost">⟲ Undo</button>
+      <button id="redo" class="btn ghost">⟳ Redo</button>
+      <button id="save" class="btn">💾 Save</button>
+    </div>
+
+    <!-- Color picker -->
+    <div class="picker" title="Pick brush color">
+      <input id="color" type="color" value="#00ffea" aria-label="color picker" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
